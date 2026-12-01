@@ -1,0 +1,13 @@
+{
+  "C": 0.01,
+  "log_transform": true,
+  "log_transform_cols": [
+    "amount",
+    "average_transaction_amount",
+    "amount_to_avg",
+    "amount_per_account_day"
+  ],
+  "class_weight": "balanced",
+  "max_iter": 2000,
+  "random_state": 42
+}
