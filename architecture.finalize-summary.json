@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\DELL\\Desktop\\FRAUD DETECTION\\.archify\\architecture-runtime-20261201-122850\\candidate.json",
+    "sha256": "400c36c3aae34ae24171010e7bb628c96b299a14d53e81c360c1e53556004258",
+    "bytes": 6737
+  },
+  "artifact": {
+    "path": "C:\\Users\\DELL\\Desktop\\FRAUD DETECTION\\architecture.html",
+    "sha256": "26fdb8ae3b80170a5151292687dc814c32fb1f7f4e41f629fbd86baddfae9ced",
+    "bytes": 831363
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\DELL\\Desktop\\FRAUD DETECTION\\architecture.finalize.json",
+    "summaryReceipt": "C:\\Users\\DELL\\Desktop\\FRAUD DETECTION\\architecture.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\DELL\\Desktop\\FRAUD DETECTION\\architecture.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.3",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.3",
+    "severity": "normal",
+    "summary": "Adds validate --json --with-layout and Atlas directed file imports; fixes Workflow clearance, Sequence WebM pulses, and Code Analysis recovery.",
+    "checkedAt": "2026-12-01T06:59:57.087Z",
+    "source": "network",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.3. A newer release is available. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.3. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:2a03c40b9038e40108b92afa551c4934e5dd395aa27f0556d01223eb367ba4c3"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 7858,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

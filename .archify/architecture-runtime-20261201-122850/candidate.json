@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "FraudLens Runtime Architecture",
+    "output": "architecture.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/atharva-0605/Fraud_Detection.git",
+      "revision": "05002fa5f68cf9833fd373f46e31dfccaeb5012c"
+    }
+  },
+  "components": [
+    {
+      "id": "users",
+      "type": "external",
+      "label": "Analyst",
+      "sublabel": "Browser",
+      "pos": [40, 220],
+      "size": [130, 62],
+      "sources": [
+        { "path": "ui/app.py", "line": 1, "end_line": 4, "label": "Streamlit entrypoint" },
+        { "path": "ui/app.py", "line": 201, "end_line": 206, "label": "Interactive UI tabs" }
+      ]
+    },
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "FraudLens UI",
+      "sublabel": "ui/app.py :8501",
+      "tag": "4 tabs",
+      "pos": [290, 220],
+      "size": [160, 64],
+      "sources": [
+        { "path": "ui/app.py", "line": 76, "end_line": 88, "label": "Cached Backend & batch" },
+        { "path": "ui/app.py", "line": 109, "end_line": 110, "label": "Tab layout" },
+        { "path": "ui/app.py", "line": 403, "end_line": 413, "label": "Results & CSV download" }
+      ]
+    },
+    {
+      "id": "adapter",
+      "type": "backend",
+      "label": "Backend Adapter",
+      "sublabel": "ui/model_adapter.py",
+      "tag": "Class Backend",
+      "pos": [600, 220],
+      "size": [165, 64],
+      "sources": [
+        { "path": "ui/model_adapter.py", "line": 88, "end_line": 110, "label": "Startup & threshold load" },
+        { "path": "ui/model_adapter.py", "line": 158, "end_line": 187, "label": "Single & batch scoring" },
+        { "path": "ui/model_adapter.py", "line": 217, "end_line": 244, "label": "OOF & leaderboard" }
+      ]
+    },
+    {
+      "id": "features",
+      "type": "backend",
+      "label": "Feature Engine",
+      "sublabel": "scripts/features.py",
+      "tag": "19 features",
+      "pos": [600, 40],
+      "size": [165, 64],
+      "sources": [
+        { "path": "scripts/features.py", "line": 61, "end_line": 66, "label": "TRAIN_MEDIANS" },
+        { "path": "scripts/features.py", "line": 71, "end_line": 97, "label": "make_features" },
+        { "path": "scripts/features.py", "line": 100, "end_line": 103, "label": "log1p_numeric_block" }
+      ]
+    },
+    {
+      "id": "demo",
+      "type": "backend",
+      "label": "Demo Fallback",
+      "sublabel": "ui/mock_data.py",
+      "tag": "has_model=False",
+      "pos": [930, 40],
+      "size": [165, 64],
+      "sources": [
+        { "path": "ui/mock_data.py", "line": 45, "end_line": 69, "label": "demo_proba" },
+        { "path": "ui/mock_data.py", "line": 91, "end_line": 115, "label": "demo_bundle" },
+        { "path": "ui/model_adapter.py", "line": 104, "end_line": 107, "label": "Demo fallback init" }
+      ]
+    },
+    {
+      "id": "model_pipe",
+      "type": "backend",
+      "label": "Scoring Pipeline",
+      "sublabel": "sklearn Pipeline",
+      "tag": "LogReg C=0.01",
+      "pos": [930, 220],
+      "size": [170, 64],
+      "sources": [
+        { "path": "scripts/21_build_model.py", "line": 38, "end_line": 71, "label": "Pipeline definition" },
+        { "path": "ui/model_adapter.py", "line": 122, "end_line": 135, "label": "Load model.joblib" },
+        { "path": "ui/model_adapter.py", "line": 164, "end_line": 165, "label": "predict_proba call" }
+      ]
+    },
+    {
+      "id": "csv_store",
+      "type": "database",
+      "label": "Local CSV Files",
+      "sublabel": "train, test, preds",
+      "tag": "File Store",
+      "pos": [290, 400],
+      "size": [160, 64],
+      "sources": [
+        { "path": "ui/model_adapter.py", "line": 109, "end_line": 120, "label": "Read train.csv" },
+        { "path": "ui/model_adapter.py", "line": 247, "end_line": 272, "label": "sample & predictions CSV" },
+        { "path": "ui/app.py", "line": 345, "end_line": 355, "label": "Local test.csv option" }
+      ]
+    },
+    {
+      "id": "artifacts",
+      "type": "database",
+      "label": "Artifact Store",
+      "sublabel": "outputs/ files",
+      "tag": "File Store",
+      "pos": [600, 400],
+      "size": [165, 64],
+      "sources": [
+        { "path": "ui/model_adapter.py", "line": 53, "end_line": 60, "label": "Read JSON artifacts" },
+        { "path": "ui/model_adapter.py", "line": 96, "end_line": 100, "label": "threshold.json" },
+        { "path": "ui/model_adapter.py", "line": 217, "end_line": 244, "label": "oof & leaderboard" }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Local Python Runtime (.venv)",
+      "wraps": ["ui", "adapter", "features", "demo", "model_pipe"]
+    }
+  ],
+  "connections": [
+    { "id": "users-to-ui", "from": "users", "to": "ui", "label": "HTTP :8501", "variant": "emphasis" },
+    { "id": "ui-to-adapter", "from": "ui", "to": "adapter", "label": "Backend API", "variant": "emphasis" },
+    { "id": "adapter-to-features", "from": "adapter", "to": "features", "label": "make_features(df)", "variant": "emphasis" },
+    { "id": "adapter-to-pipe", "from": "adapter", "to": "model_pipe", "label": "predict_proba(X)", "variant": "emphasis" },
+    { "id": "adapter-to-demo", "from": "adapter", "to": "demo", "label": "if has_model=False", "variant": "dashed" },
+    { "id": "ui-reads-csv", "from": "ui", "to": "csv_store", "label": "read test.csv", "variant": "dashed" },
+    { "id": "adapter-reads-csv", "from": "adapter", "to": "csv_store", "label": "train & preds CSV" },
+    { "id": "adapter-reads-artifacts", "from": "adapter", "to": "artifacts", "label": "JSON & .npy" },
+    { "id": "artifacts-to-pipe", "from": "artifacts", "to": "model_pipe", "label": "joblib.load()" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Primary Runtime Pathway",
+      "items": [
+        "ui/app.py caches one Backend() instance across 4 tabs",
+        "Backend._proba() cleans inputs via make_features() then runs model.predict_proba(X)",
+        "Decisions classify risk >= 0.63 (outputs/threshold.json) as fraud"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Storage & Database Note",
+      "items": [
+        "No SQL or NoSQL database server is used at runtime",
+        "Persistence is file-based: outputs/ artifacts (joblib, JSON, NumPy) and root *.csv files",
+        "Batch UI results are exported on demand via browser download (predictions.csv)"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Fallback & Offline Build",
+      "items": [
+        "If outputs/model.joblib is absent, Backend switches to ui/mock_data.py Demo mode",
+        "Offline training scripts (scripts/07-22) populate outputs/ and baseline predictions.csv"
+      ]
+    }
+  ]
+}

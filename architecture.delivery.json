@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d294e63d-eca0-4cc9-873c-edb518fb31ce",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\DELL\\Desktop\\FRAUD DETECTION\\.archify\\architecture-runtime-20261201-122850\\candidate.json",
+  "output": "C:\\Users\\DELL\\Desktop\\FRAUD DETECTION\\architecture.html",
+  "specification": {
+    "sha256": "400c36c3aae34ae24171010e7bb628c96b299a14d53e81c360c1e53556004258",
+    "bytes": 6737
+  },
+  "artifact": {
+    "sha256": "26fdb8ae3b80170a5151292687dc814c32fb1f7f4e41f629fbd86baddfae9ced",
+    "bytes": 831363
+  }
+}
