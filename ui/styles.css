@@ -98,3 +98,11 @@ div[data-testid="stVerticalBlockBorderWrapper"] { background: var(--card); borde
 
 /* keep the result panel in view while the form is long */
 div[data-testid="stColumn"]:has(.sticky-anchor), div[data-testid="column"]:has(.sticky-anchor) { position: sticky; top: 1rem; align-self: flex-start; }
+
+/* model driver rows (top_reasons) */
+.driver { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 11px; border-radius: 8px; margin-bottom: 6px; background: var(--card); border: 1px solid var(--line); font-size: 0.86rem; }
+.driver .fname { font-weight: 600; color: var(--ink); }
+.driver .fval { color: var(--muted); font-size: 0.8rem; margin-left: 6px; font-variant-numeric: tabular-nums; }
+.driver .badge { flex: none; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.badge.up { background: var(--red-soft); color: var(--red); border: 1px solid #F2B8B5; }
+.badge.dn { background: var(--green-soft); color: var(--green); border: 1px solid #B7DEC8; }
