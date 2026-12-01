@@ -43,10 +43,17 @@ def main() -> None:
         ]
     )
 
+    cat_pipe = Pipeline(
+        [
+            ("ohe", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
+            ("scaler", StandardScaler()),
+        ]
+    )
+
     prep = ColumnTransformer(
         transformers=[
             ("num", num_pipe, NUMERIC_COLS),
-            ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), CAT_COLS),
+            ("cat", cat_pipe, CAT_COLS),
         ],
         remainder="drop",
     )
@@ -70,7 +77,7 @@ def main() -> None:
     joblib.dump(pipeline, "outputs/model.joblib", compress=True)
     print("Saved pipeline to outputs/model.joblib")
 
-    ohe = pipeline.named_steps["prep"].named_transformers_["cat"]
+    ohe = pipeline.named_steps["prep"].named_transformers_["cat"].named_steps["ohe"]
     print("\nOneHotEncoder categories:")
     for col, cats in zip(CAT_COLS, ohe.categories_):
         print(f"  {col}: {cats.tolist()}")
